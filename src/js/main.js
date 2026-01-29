@@ -345,7 +345,7 @@ function displayCityInfo(data) {
 }
 
 function displayTime() {
-  //   if (!dataInfo) return; // لو مفيش دولة مختارة
+ 
   let timezone = dataInfo[0].timezones[0];
   let parseZone = parseInt(timezone.replace("UTC", ""));
 
