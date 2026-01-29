@@ -192,10 +192,10 @@ async function citySelection(countryCode) {
   let response = await fetch(
     `https://restcountries.com/v3.1/alpha/${countryCode}`,
   );
-  console.log(response);
+ 
   if (response.ok) {
     dataInfo = await response.json();
-    console.log(dataInfo);
+   
 
     capitalCity = dataInfo[0].capital;
 
@@ -429,7 +429,7 @@ async function fetchHoliday(countryCode) {
   let response = await fetch(
     `https://date.nager.at/api/v3/PublicHolidays/2026/${countryCode}`,
   );
-  console.log(response);
+  
   if (response.ok) {
     let dataHoli = await response.json();
     displayHoliday(dataHoli);
@@ -532,10 +532,10 @@ async function fetchWeekend(countryCode) {
   let response = await fetch(
     `https://date.nager.at/api/v3/LongWeekend/2026/${countryCode}`,
   );
-  console.log(response);
+  
   if (response.ok) {
     let data = await response.json();
-    console.log(data);
+    
     displayWeekend(data);
     hideLoad();
   }
@@ -645,12 +645,13 @@ async function fetchEvents(capitalCity, countryCode) {
   let response = await fetch(
     `https://app.ticketmaster.com/discovery/v2/events.json?apikey=PesVheQcuJGoLBjbyLIHnPH96RC4cJ8r&city=${capitalCity}&countryCode=${countryCode}&size=5`,
   );
-  console.log(response);
+ 
+  
   if (response.ok) {
     let data = await response.json();
     let dataSelected =
       data._embedded && data._embedded.events ? data._embedded.events : [];
-    console.log(dataSelected);
+ 
     displayEvent(dataSelected);
     hideLoad();
   }
@@ -659,8 +660,7 @@ function displayEvent(data) {
   let counter = 0;
   for (const item of data) {
     const now = new Date(item.dates.start.localDate);
-    console.log(now);
-
+   
     const eventYear = now.getFullYear();
     const eventDay = now.getDate();
     const eventMonth = months[now.getMonth()];
@@ -760,13 +760,10 @@ async function fetchWeather(latitude, longitude, timezone) {
   let response = await fetch(
     `https://api.open-meteo.com/v1/forecast?latitude=${latitude}8&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,wind_direction_10m,uv_index&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,apparent_temperature_max,apparent_temperature_min,sunrise,sunset,uv_index_max,precipitation_sum,precipitation_probability_max,wind_speed_10m_max,wind_direction_10m_dominant&timezone=${timezone}`,
   );
-  console.log(response);
+ 
   if (response.ok) {
     let data = await response.json();
-    console.log(data);
-    console.log(data.timezone);
-    console.log(data.current.time);
-    console.log(data.daily.sunrise[0]);
+  
     displayWeather(data);
     hideLoad();
   }
@@ -1051,7 +1048,7 @@ async function fetchCountry(cityName) {
   let response = await fetch(
     `https://geocoding-api.open-meteo.com/v1/search?name=${cityName}`,
   );
-  console.log(response);
+ 
   if (response.ok) {
     let data = await response.json();
     let dataLatitude = data.results[0].latitude;
@@ -1074,7 +1071,7 @@ async function fetchSun(dataLatitude, dataLongitude, fullDate) {
   );
   if (response.ok) {
     let data = await response.json();
-    console.log(data);
+  
     displaySun(data);
   }
 }
@@ -1368,7 +1365,7 @@ function displaySavedEvent() {
 
 function attachRemoveListeners() {
   const btnRemove = document.querySelectorAll(".btn-plan-remove");
-  console.log(btnRemove);
+ 
 
   for (let index = 0; index < btnRemove.length; index++) {
     btnRemove[index].addEventListener("click", function () {
